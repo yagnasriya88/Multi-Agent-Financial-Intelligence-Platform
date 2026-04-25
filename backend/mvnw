@@ -1,0 +1,27 @@
+#!/bin/sh
+# Maven Wrapper script
+# Downloads and runs Maven if not already available
+
+set -e
+
+MAVEN_PROJECTBASEDIR="${MAVEN_BASEDIR:-$(cd "$(dirname "$0")" && pwd)}"
+MAVEN_WRAPPER_PROPERTIES="$MAVEN_PROJECTBASEDIR/.mvn/wrapper/maven-wrapper.properties"
+
+if [ -f "$MAVEN_WRAPPER_PROPERTIES" ]; then
+    MAVEN_URL=$(grep 'distributionUrl' "$MAVEN_WRAPPER_PROPERTIES" | cut -d'=' -f2-)
+fi
+
+MAVEN_HOME="$HOME/.m2/wrapper/dists"
+MAVEN_VERSION=$(echo "$MAVEN_URL" | grep -o 'apache-maven-[0-9.]*' | head -1)
+MAVEN_DIR="$MAVEN_HOME/$MAVEN_VERSION"
+
+if [ ! -d "$MAVEN_DIR" ]; then
+    echo "Downloading Maven..."
+    mkdir -p "$MAVEN_DIR"
+    curl -fsSL "$MAVEN_URL" -o "/tmp/maven.zip"
+    unzip -qo "/tmp/maven.zip" -d "$MAVEN_DIR"
+    rm -f "/tmp/maven.zip"
+fi
+
+MVN_CMD=$(find "$MAVEN_DIR" -name "mvn" -type f | head -1)
+exec "$MVN_CMD" "$@"
